@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --scrollbar-thumb: rgb(148 163 184 / 0.42);
+  --scrollbar-track: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f4f7fb;
+  font-family: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark body {
+  background: #080d19;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgb(99 102 241 / 0.22);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--scrollbar-thumb);
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-2xl border border-slate-200/80 bg-white/88 shadow-lab backdrop-blur-sm transition-colors duration-300 dark:border-slate-700/65 dark:bg-slate-900/82 dark:shadow-lab-dark;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950;
+  }
+}
+
+.code-scroll {
+  scrollbar-color: rgb(71 85 105 / 0.65) transparent;
+}
+
+.timeline-slider {
+  height: 5px;
+  cursor: pointer;
+  appearance: none;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #6366f1 0%,
+    #6366f1 var(--timeline-progress),
+    rgb(203 213 225 / 0.8) var(--timeline-progress),
+    rgb(203 213 225 / 0.8) 100%
+  );
+  outline: none;
+}
+
+.dark .timeline-slider {
+  background: linear-gradient(
+    to right,
+    #818cf8 0%,
+    #818cf8 var(--timeline-progress),
+    rgb(51 65 85 / 0.95) var(--timeline-progress),
+    rgb(51 65 85 / 0.95) 100%
+  );
+}
+
+.timeline-slider::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  cursor: grab;
+  appearance: none;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: #4f46e5;
+  box-shadow: 0 2px 8px rgb(79 70 229 / 0.45);
+  transition: transform 160ms ease;
+}
+
+.timeline-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.timeline-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  cursor: grab;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: #4f46e5;
+  box-shadow: 0 2px 8px rgb(79 70 229 / 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
